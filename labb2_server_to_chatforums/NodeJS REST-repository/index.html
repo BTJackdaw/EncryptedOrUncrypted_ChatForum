@@ -1,0 +1,73 @@
+<html>
+
+<head>
+	<meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<title>Key repository</title>
+	<script src="https://code.jquery.com/jquery-3.1.1.js"></script>
+	<script src="jsencrypt.min.js"></script>
+	<script type="text/javascript">
+
+		sendRegData = function () {
+			var userName = $("#userName").val();
+			var publicKey = $("#publicKey").val();
+			
+			var payload = { 
+				user: userName,
+				pubkey: publicKey
+			};
+			
+			logRequest(payload);
+			// construct an object to be sent to the server
+			// convert the object to JSON which is an object that
+			// the server recognizes. Make sure that you have included the required
+			//information 
+
+			// make a POST request to /api/pubkeys with the expected information		
+			$.post("/api/pubkeys", payload)
+				.done(function (data) {
+					logRequest("Saved: " + JSON.stringify(data));
+				})
+			.fail(function (xhr) {
+				logRequest("Failed save (" + xhr.status + "): " + xhr.responseText);
+			});	
+		};
+
+		logRequest = function (message) {
+			messagesTable = document.getElementById('messagesTable');
+			messagesTable.innerHTML +=
+				"<tr><td>" + JSON.stringify(message) + "</td></tr>";
+		}
+
+		// När användaren klickar på Generate key kommer en privat och en public
+		// krypteringsnyckel att genereras för användaren.
+		generateKeys = function () {
+			var crypt = new JSEncrypt(); // Ny nyckelgenerator.
+			crypt.getKey(); // Genererar de nya nycklarna.
+
+			$("#privateKey").val(crypt.getPrivateKey()); //Private key skrivs ut i privatekey textfältet.
+			$("#publicKey").val(crypt.getPublicKey()); // Public key skrivs ut i publickey textfältet.
+		};
+
+	</script>
+</head>
+
+<body style="padding:20px;">
+
+	<h1>Register username and public key</h1>
+	<input id="userName" type="text" placeholder="username" style="width:100px"> </input>
+	<button onclick="generateKeys();">Generate keys</button>
+	<br>
+	<textarea name="privateKey" id="privateKey" placeholder="private key" cols="30" rows="10"
+		style="resize: none;"></textarea>
+	<textarea name="publicKey" id="publicKey" placeholder="public key" cols="30" rows="10"
+		style="resize: none;"></textarea>
+	<br>
+	<button onclick="sendRegData();">Send</button>
+
+
+	<h1>Request log:</h1>
+	<table id="messagesTable" style="width:400px; border:1px solid black"></table>
+
+</body>
+
+</html>
