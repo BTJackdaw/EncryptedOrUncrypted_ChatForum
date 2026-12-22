@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<link rel="stylesheet" href="krypterad_chatt.css">
+	<title>Encrypted chat</title>
+	<script src="https://code.jquery.com/jquery-3.1.1.js"></script>
+	<script src="./js/krypterad_script.js" defer></script>
+    <script src="jsencrypt.min.js"></script>
+    <script type="text/javascript"></script>
+    
+</head>
+
+<body>
+	<div class="container">
+
+		<!--Registrering-->
+        <div id="set_username">
+			<form id="userForm" class="msgForm">
+                <input type="text" placeholder="Username" class="input" id="userinputBox" />
+                <textarea                     
+                    placeholder = "Paste your private key..."
+                    class = "input"
+                    id="privateKeyInput"
+                    rows="6"
+                ></textarea>
+                <p id="keySessionStatus"></p>
+				<input type="submit" class="btn" value="Register">
+			</form>
+		</div>
+	</div>
+
+		<!-- Chatten -->
+	<div class="container">
+		<div id="chat">
+			<p class="msg">Messages:</p>
+			<div id="messages" class="messages"></div>
+
+			<form id="msgForm" class="msgForm">
+				<div class="msgForm-row">
+					<input type="text" placeholder="Send message" class="input" id="messageinputBox" />
+					<input type="submit" class="btn" value="Send">
+					<button type="reset" class="btn">Leave chat</button>
+				</div>
+				<label class="encrypt-toggle">
+				<input type="checkbox" id="encryptCheckbox" checked/>Encrypt message</label>
+			</form>
+
+			<div class="recipient-bar">
+				<select id="selectRecipient" class="input">
+					<option value="" disabled selected hidden>Choose recipient:</option>
+				</select>
+				<button type="button" id="refreshKeysBtn" class="btn">Update public keys</button>
+				<p id="keyApiStatus"></p>
+			</div>
+		</div>
+		
+	</div>
+	
+</body>
+
+</html>

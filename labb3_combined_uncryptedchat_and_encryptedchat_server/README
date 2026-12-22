@@ -1,0 +1,10 @@
+Hej!
+För labb 3 är det några punkter som jag känner är viktiga att ta upp:
+
+1. Den okrypterade chatten tillåter gäster (användare utan konto och nycklar), medan den krypterade chatten kräver en private key och användarnamn som matchar.
+Detta valet gjorde jag, eftersom det inte känns speciellt logiskt att en guest-user ska kunna skicka krypterade meddelanden utan ett konto.
+
+2. Jag har också lagt till i den krypterade chatten att krypterade meddelanden inte är synliga för andra användare än mottagaren. Dvs. en chattbubbla kommer inte att dyka upp.
+I okrypterade chatten dyker det däremot upp ett meddelande men i dess krypterade form likt "ChgjfkdwfheriwoOIRHYEIUOHO".
+
+3. Jag har också gjort 1 ändring i krypterad_chat.html under lab3, men det har bara med css:en att göra. Ingen annan funktionalitet ska ha blivit påverkad.
